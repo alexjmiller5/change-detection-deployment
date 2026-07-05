@@ -1,7 +1,3 @@
-locals {
-  compartment_ocid = "<your-tenancy-ocid>"
-}
-
 provider "oci" {
   auth                = "SecurityToken"
   config_file_profile = "DEFAULT"
@@ -9,11 +5,11 @@ provider "oci" {
 }
 
 data "oci_identity_availability_domains" "ads" {
-  compartment_id = local.compartment_ocid
+  compartment_id = var.compartment_ocid
 }
 
 data "oci_core_images" "ubuntu_images" {
-  compartment_id           = local.compartment_ocid
+  compartment_id           = var.compartment_ocid
   operating_system         = "Canonical Ubuntu"
   operating_system_version = "22.04"
   shape                    = "VM.Standard.A1.Flex"
@@ -22,13 +18,13 @@ data "oci_core_images" "ubuntu_images" {
 }
 
 resource "oci_core_vcn" "changedetection_vcn" {
-  compartment_id = local.compartment_ocid
+  compartment_id = var.compartment_ocid
   cidr_block     = "10.1.0.0/16"
   display_name   = "changedetection-vcn"
 }
 
 resource "oci_core_internet_gateway" "igw" {
-  compartment_id = local.compartment_ocid
+  compartment_id = var.compartment_ocid
   vcn_id         = oci_core_vcn.changedetection_vcn.id
   enabled        = true
 }
@@ -43,7 +39,7 @@ resource "oci_core_default_route_table" "default_route" {
 }
 
 resource "oci_core_subnet" "changedetection_subnet" {
-  compartment_id = local.compartment_ocid
+  compartment_id = var.compartment_ocid
   vcn_id         = oci_core_vcn.changedetection_vcn.id
   cidr_block     = "10.1.0.0/24"
   route_table_id = oci_core_vcn.changedetection_vcn.default_route_table_id
@@ -51,7 +47,7 @@ resource "oci_core_subnet" "changedetection_subnet" {
 
 resource "oci_core_instance" "changedetection" {
   availability_domain = data.oci_identity_availability_domains.ads.availability_domains[0].name
-  compartment_id      = local.compartment_ocid
+  compartment_id      = var.compartment_ocid
   display_name        = "changedetection-vm"
   shape               = var.instance_shape
 

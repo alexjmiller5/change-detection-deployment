@@ -1,5 +1,9 @@
 # change-detection.io on Oracle Cloud with NixOS and Terraform
 
+> **Deploy note:** `terraform apply` requires `compartment_ocid` (your OCI root
+> tenancy OCID — OCI Console → Profile → Tenancy). Terraform prompts for it, or
+> set `TF_VAR_compartment_ocid` / pass `-var`.
+
 - **`changedetection/`** — changedetection.io in `us-ashburn-1` (2 OCPU, 12GB, 50GB boot)
 
 ### changedetection.io (`changedetection/`)

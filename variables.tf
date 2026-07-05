@@ -1,3 +1,8 @@
+variable "compartment_ocid" {
+  description = "OCI compartment OCID (root tenancy OCID works). Find it in the OCI Console under Profile -> Tenancy. No default on purpose - Terraform will prompt, or pass -var / TF_VAR_compartment_ocid."
+  type        = string
+}
+
 variable "ssh_public_key" {
   description = "SSH public key for instance access (also add to configuration.nix)"
   type        = string
